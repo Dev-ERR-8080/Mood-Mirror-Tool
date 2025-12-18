@@ -1,0 +1,7 @@
+./firebase_credentials.json
+.DS_Store
+node_modules/
+.env
+.vscode/
+dist/
+./db.sqlite3

@@ -1,0 +1,12 @@
+<h2>Your Assignments</h2>
+<ul>
+    {% for assignment in assignments %}
+        <li>
+            <strong>{{ assignment.title }}</strong><br>
+            {{ assignment.description }}
+        </li>
+    {% empty %}
+        <li>No assignments available.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>

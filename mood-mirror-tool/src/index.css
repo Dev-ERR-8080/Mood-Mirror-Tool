@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------- */
+/* Definition of the aesthetic black and white minimal design system */
+/* ------------------------------------------------------------------- */
+
+@layer base {
+  :root {
+    /* Minimal Light Mode (Remains High Contrast Grayscale) */
+    --background: 0 0% 98%;           /* Near White Background */
+    --foreground: 0 0% 10%;           /* Deep Charcoal Black Text */
+
+    --card: 0 0% 100%;                 /* Pure White Cards */
+    --card-foreground: 0 0% 10%;
+
+    --primary: 0 0% 15%;              /* Primary = Black (For action buttons) */
+    --primary-foreground: 0 0% 98%;   /* Primary Foreground = Light Text */
+
+    --secondary: 0 0% 92%;            /* Secondary = Light Gray (Subtle elements) */
+    --secondary-foreground: 0 0% 15%; /* Secondary Foreground = Dark Text */
+
+    --muted: 0 0% 95%;                /* Muted Background = Very Light Gray */
+    --muted-foreground: 0 0% 45%;     /* Muted Text = Medium Gray */
+
+    --accent: 0 0% 10%;               /* Accent = Black */
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 350 78% 45%;       /* Retain a clean Red for errors */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 85%;               /* Border = Light Gray Line */
+    --input: 0 0% 85%;
+    --ring: 0 0% 15%;                 /* Ring = Dark Focus Ring */
+    
+    /* ... (Custom tokens remain the same for light mode) ... */
+    --sidebar-background: 0 0% 95%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 0 0% 15%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 85%;
+    --sidebar-accent-foreground: 0 0% 15%;
+    --sidebar-border: 0 0% 80%;
+  }
+
+  .dark {
+    /* 💡 TRUE BLACK AESTHETIC MODE */
+    --background: 0 0% 0%;            /* Pure Black Background */
+    --foreground: 0 0% 95%;           /* Soft White Text for Readability */
+
+    --card: 0 0% 5%;                  /* Very Dark Gray Cards (Slight elevation from background) */
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 90%;              /* Primary = Light Gray/White (Action buttons) */
+    --primary-foreground: 0 0% 5%;    /* Primary Foreground = Near Black Text */
+
+    --secondary: 0 0% 15%;            /* Secondary = Dark Gray (Subtle elements) */
+    --secondary-foreground: 0 0% 85%; /* Secondary Foreground = Light Text */
+
+    --muted: 0 0% 10%;                /* Muted Background = Darkest Gray */
+    --muted-foreground: 0 0% 60%;     /* Muted Text = Medium Light Gray */
+
+    --accent: 0 0% 25%;               /* Accent = Medium Dark Gray */
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 350 78% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;               /* Border = Subtle Dark Gray line */
+    --input: 0 0% 10%;                /* Input = Very Dark Gray */
+    --ring: 0 0% 90%;                 /* Ring = White Focus Ring */
+
+    /* Custom dark mode tokens adjusted for black background */
+    --gradient-primary: linear-gradient(135deg, hsl(0 0% 80%) 0%, hsl(0 0% 95%) 100%);
+    --shadow-soft: 0 4px 15px hsl(0 0% 100% / 0.1); /* Lighter shadow on black */
+    --shadow-card: 0 2px 8px hsl(0 0% 0% / 0.9);    /* Deep shadow for elevation */
+    
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 0 0% 90%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 20%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  /* Applying the aesthetic font stack */
+  body {
+    /* Inter is clean, geometric, and widely used for modern minimalism */
+    font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    @apply bg-background text-foreground;
+  }
+  
+  /* Optionally set a different font for headings if you prefer a contrast (e.g., Playfair Display) */
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}

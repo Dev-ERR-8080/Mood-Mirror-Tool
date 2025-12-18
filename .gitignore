@@ -1,0 +1,14 @@
+# Secrets and Credentials
+**/firebase_credentials.json
+**/.env
+**/db.sqlite3
+
+# Dependencies
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+
+# IDEs
+.vscode/
+.idea/
+.DS_Store
