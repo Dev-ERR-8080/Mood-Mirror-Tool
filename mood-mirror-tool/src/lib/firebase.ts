@@ -1,16 +1,19 @@
 // src/lib/firebase.ts
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
+import { env } from "process";
 
 // 🔥 Replace with your Firebase credentials from the Firebase Console
-const firebaseConfig = {
-    apiKey: "AIzaSyB50fm6pE_zdj0YDM92jNLMNPvetvf0heI",
-    authDomain: "mood-mirror-9e757.firebaseapp.com",
-    projectId: "mood-mirror-9e757",
-    storageBucket: "mood-mirror-9e757.firebasestorage.app",
-    messagingSenderId: "1023987047733",
-    appId: "1:1023987047733:web:c32e446ecaed0ac0dcc07c",
-    measurementId: "G-L2JG8SW1FH"
+const firebaseConfig = env.FIREBASE_CONFIG
+  ? JSON.parse(env.FIREBASE_CONFIG)
+  : {
+      apiKey: "apiKey",
+      authDomain: "authDomain",
+      projectId: "projectId",
+      storageBucket: "storageBucket",
+      messagingSenderId: "messagingSenderId",
+      appId: "appId",
+      measurementId: "measurementId",
     };
 
 const app = initializeApp(firebaseConfig);
